@@ -480,7 +480,7 @@
     },
     {
       "parameters": {
-        "sendTo": "entrelasvistasok@gmail.com",
+        "sendTo": "tu_mail@gmail.com",
         "subject": "={{ 'Alerta: orden de alto monto ' + $('Prioridad y alerta').item.json.id_orden }}",
         "emailType": "text",
         "message": "={{ 'Se registró una orden con alerta.\\n\\nID: ' + $('Prioridad y alerta').item.json.id_orden + '\\nProveedor: ' + $('Prioridad y alerta').item.json.proveedor + '\\nDescripción: ' + $('Prioridad y alerta').item.json.descripcion + '\\nCategoría: ' + $('Prioridad y alerta').item.json.categoria + '\\nMonto USD: ' + $('Prioridad y alerta').item.json.monto_usd + '\\nMonto ARS: ' + $('Prioridad y alerta').item.json.monto_ars + '\\nPrioridad: ' + $('Prioridad y alerta').item.json.prioridad }}",
