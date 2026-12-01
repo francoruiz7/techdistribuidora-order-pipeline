@@ -1,0 +1,41 @@
+fecha,id_orden,proveedor,descripcion,categoria,origen_categoria,monto_usd,pais_origen,tipo_cambio,monto_ars,prioridad,alerta
+2026-09-03,ORD-2026001,CompuMundo SA,Impresoras laser Brother x6,Impresión,regla,2057.02,Argentina,1435.69,2953243.04,media,NO
+2026-09-04,ORD-2026002,Tecnoimport SRL,Notebook Dell Latitude 3440 x8,Notebooks,regla,6282.49,China,1437.88,9033466.72,media,NO
+2026-09-07,ORD-2026003,Taipei Components,Servidor Dell PowerEdge R450,Servidores,regla,11622.6,Taiwán,1440.39,16741076.81,alta,SI
+2026-09-08,ORD-2026004,Taipei Components,Notebook Dell Latitude 3440 x8,Notebooks,ia,7072.7,Taiwán,1446.07,10227619.29,media,NO
+2026-09-10,ORD-2026005,Andina Hardware,Access points Ubiquiti x12,Redes,regla,1958.68,Brasil,1446.35,2832936.82,baja,NO
+2026-09-11,ORD-2026006,Taipei Components,Pedido urgente - reposición stock,Otros,ia,4113.93,Taiwán,1449.78,5964293.44,media,NO
+2026-09-13,ORD-2026007,CompuMundo SA,Webcams y auriculares Jabra x25,Periféricos,regla,1757.11,Argentina,1452.01,2551341.29,baja,NO
+2026-09-16,ORD-2026008,Andina Hardware,Toners HP surtidos,Impresión,regla,592.78,Brasil,1456.09,863141.03,baja,NO
+2026-09-19,ORD-2026009,RedSur Networking,Servidor Dell PowerEdge R450,Servidores,regla,13399.15,Argentina,1458.26,19539444.48,alta,SI
+2026-09-20,ORD-2026010,RedSur Networking,Mochilas y fundas notebook x30,Accesorios,ia,407.09,Argentina,1461.71,595047.52,baja,NO
+2026-09-21,ORD-2026011,DataCore Partners,Impresoras laser Brother x6,Impresión,regla,1673.64,Estados Unidos,1462.42,2447564.61,baja,NO
+2026-09-24,ORD-2026012,Taipei Components,Webcams y auriculares Jabra x25,Periféricos,regla,1910.18,Taiwán,1464.95,2798318.19,baja,NO
+2026-09-26,ORD-2026013,Taipei Components,Licencias antivirus ESET x80,Software,regla,1178.14,Taiwán,1466.99,1728319.6,baja,NO
+2026-09-27,ORD-2026014,RedSur Networking,NAS Synology DS923+,Almacenamiento,regla,1498.49,Argentina,1472.03,2205822.23,baja,NO
+2026-09-28,ORD-2026015,Taipei Components,Cabina de discos 24TB,Almacenamiento,ia,11477.22,Taiwán,1476.42,16945197.15,alta,SI
+2026-10-01,ORD-2026016,CompuMundo SA,Toners HP surtidos,Impresión,regla,770.32,Argentina,1478.13,1138633.1,baja,NO
+2026-10-03,ORD-2026017,CompuMundo SA,Teclados y mouse Logitech x40,Periféricos,regla,1030.92,Argentina,1479.14,1524875.01,baja,NO
+2026-10-05,ORD-2026018,Andina Hardware,Compra sin detalle claro,Otros,ia,15084.08,Brasil,1479.92,22323231.67,alta,SI
+2026-10-08,ORD-2026019,Taipei Components,Mochilas y fundas notebook x30,Accesorios,regla,347.24,Taiwán,1480.4,514054.1,baja,NO
+2026-10-10,ORD-2026020,Andina Hardware,Cabina de discos 24TB,Almacenamiento,regla,11455.34,Brasil,1485.32,17014845.61,alta,SI
+2026-10-13,ORD-2026021,Tecnoimport SRL,Switch Cisco 48 puertos,Redes,regla,3442.08,China,1491.07,5132382.23,media,NO
+2026-10-15,ORD-2026022,Global IT Supply,Access points Ubiquiti x12,Redes,ia,1804.5,Estados Unidos,1491.14,2690762.13,baja,NO
+2026-10-18,ORD-2026023,RedSur Networking,Licencias Microsoft 365 x50,Software,regla,2531.04,Argentina,1494.35,3782259.62,media,NO
+2026-10-19,ORD-2026024,Andina Hardware,Toners HP surtidos,Impresión,regla,497.06,Brasil,1497.09,744143.56,baja,NO
+2026-10-22,ORD-2026025,CompuMundo SA,Notebook Lenovo ThinkPad E14 x10,Notebooks,regla,9769.34,Argentina,1500.9,14662802.41,alta,SI
+2026-10-25,ORD-2026026,CompuMundo SA,Licencias Microsoft 365 x50,Software,regla,1500.28,Argentina,1501.87,2253225.52,baja,NO
+2026-10-27,ORD-2026027,CompuMundo SA,Licencias Microsoft 365 x50,Software,regla,2549.2,Argentina,1505.09,3836775.43,media,NO
+2026-10-30,ORD-2026028,Taipei Components,NAS Synology DS923+,Almacenamiento,regla,1318.5,Taiwán,1505.98,1985634.63,baja,NO
+2026-10-31,ORD-2026029,Andina Hardware,Mochilas y fundas notebook x30,Accesorios,ia,419.34,Brasil,1506.67,631807.0,baja,NO
+2026-11-01,ORD-2026030,Andina Hardware,Licencias antivirus ESET x80,Software,regla,1197.31,Brasil,1507.53,1804980.74,baja,NO
+2026-11-03,ORD-2026031,Tecnoimport SRL,Servidor HPE ProLiant DL360,Servidores,regla,13950.34,China,1510.63,21073802.11,alta,SI
+2026-11-04,ORD-2026032,DataCore Partners,Cabina de discos 24TB,Almacenamiento,regla,8500.33,Estados Unidos,1515.18,12879530.01,alta,SI
+2026-11-06,ORD-2026033,DataCore Partners,Access points Ubiquiti x12,Redes,regla,2045.07,Estados Unidos,1518.29,3105009.33,media,NO
+2026-11-08,ORD-2026034,DataCore Partners,Servidor Dell PowerEdge R450,Servidores,regla,11503.42,Estados Unidos,1522.11,17509470.62,alta,SI
+2026-11-10,ORD-2026035,RedSur Networking,Mochilas y fundas notebook x30,Accesorios,regla,260.14,Argentina,1523.31,396273.86,baja,NO
+2026-11-11,ORD-2026036,Tecnoimport SRL,Mochilas y fundas notebook x30,Accesorios,ia,492.38,China,1528.05,752381.26,baja,NO
+2026-11-13,ORD-2026037,CompuMundo SA,Licencias antivirus ESET x80,Software,regla,832.28,Argentina,1530.73,1273995.96,baja,NO
+2026-11-15,ORD-2026038,Andina Hardware,Licencias Microsoft 365 x50,Software,regla,2248.88,Brasil,1533.55,3448769.92,media,NO
+2026-11-16,ORD-2026039,DataCore Partners,Licencias Microsoft 365 x50,Software,regla,2292.7,Estados Unidos,1536.43,3522573.06,media,NO
+2026-11-19,ORD-2026040,Tecnoimport SRL,Servidor HPE ProLiant DL360,Servidores,regla,12669.63,China,1541.12,19525420.19,alta,SI

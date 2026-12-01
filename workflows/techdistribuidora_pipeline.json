@@ -1,0 +1,663 @@
+{
+  "name": "TechDistribuidora - Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7147e812-ef95-4dce-aec5-7a3328e7f406",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY",
+          "mode": "list",
+          "cachedResultName": "TechDistribuidora_Ordenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 776979727,
+          "mode": "list",
+          "cachedResultName": "Ordenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY/edit#gid=776979727"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3c738dcf-3be6-442d-9039-992614798ca5",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2syVsIxELbbVKr8B",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nueva-orden",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "2818a778-d142-47a2-b0b2-1924f507fe7e",
+      "name": "Webhook",
+      "webhookId": "7e1d1bab-0967-4d10-94e7-e70900e4e7b8"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17c9fc2a-c018-44e0-8bbc-88bdd5387156",
+              "name": "fecha",
+              "value": "=  {{ $now.toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "098b39e4-bd3e-4a91-910d-b23d4941ea39",
+              "name": "id_orden",
+              "value": "={{ 'ORD-' + $now.toFormat('yyMMddHHmmss') }}",
+              "type": "string"
+            },
+            {
+              "id": "c10df2a3-8c66-43e2-a2ed-ea0330c47043",
+              "name": "proveedor",
+              "value": "=\t{{ $json.body.proveedor }}",
+              "type": "string"
+            },
+            {
+              "id": "7d92718b-2047-4f54-a76a-58aaec1ab07d",
+              "name": "descripcion",
+              "value": "=  {{ $json.body.descripcion }}",
+              "type": "string"
+            },
+            {
+              "id": "edd43175-00cf-43bc-be41-6474009f7974",
+              "name": "monto_usd",
+              "value": "=\t{{ $json.body.monto_usd }}",
+              "type": "number"
+            },
+            {
+              "id": "f373a4c2-ff80-455f-9ffe-0e2f5037a391",
+              "name": "pais_origen",
+              "value": "={{ $json.body.pais_origen }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "6aa917b8-a85e-4a78-bbe0-5aa9c732c6ce",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY",
+          "mode": "list",
+          "cachedResultName": "TechDistribuidora_Ordenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 776979727,
+          "mode": "list",
+          "cachedResultName": "Ordenes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY/edit#gid=776979727"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "id_orden",
+              "displayName": "id_orden",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "proveedor",
+              "displayName": "proveedor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descripcion",
+              "displayName": "descripcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "categoria",
+              "displayName": "categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "origen_categoria",
+              "displayName": "origen_categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "monto_usd",
+              "displayName": "monto_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pais_origen",
+              "displayName": "pais_origen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_cambio",
+              "displayName": "tipo_cambio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "monto_ars",
+              "displayName": "monto_ars",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prioridad",
+              "displayName": "prioridad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "alerta",
+              "displayName": "alerta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2272,
+        -48
+      ],
+      "id": "42039d6a-6714-4ff4-9364-ca601c58df31",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "2syVsIxELbbVKr8B",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://open.er-api.com/v6/latest/USD",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        864,
+        0
+      ],
+      "id": "c733bb25-b0e0-49a9-91cf-a4484aa75178",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "fecha",
+              "value": "={{ $('Edit Fields').item.json.fecha }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "id_orden",
+              "value": "={{ $('Edit Fields').item.json.id_orden }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "proveedor",
+              "value": "={{ $('Edit Fields').item.json.proveedor }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "descripcion",
+              "value": "={{ $('Edit Fields').item.json.descripcion }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "monto_usd",
+              "value": "={{ $('Edit Fields').item.json.monto_usd }}",
+              "type": "number"
+            },
+            {
+              "id": "a6",
+              "name": "pais_origen",
+              "value": "={{ $('Edit Fields').item.json.pais_origen }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "tipo_cambio",
+              "value": "={{ Math.round($json.rates.ARS * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "a8",
+              "name": "monto_ars",
+              "value": "={{ Math.round($('Edit Fields').item.json.monto_usd * $json.rates.ARS * 100) / 100 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1056,
+        0
+      ],
+      "id": "4b982a27-7ea3-4a3d-9399-f8b1e588052a",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = ($json.descripcion || '').toLowerCase();\nconst reglas = [\n  ['Notebooks', ['notebook', 'laptop', 'thinkpad', 'probook', 'latitude']],\n  ['Servidores', ['servidor', 'poweredge', 'proliant']],\n  ['Redes', ['switch', 'access point', 'firewall', 'router', 'ubiquiti', 'cisco', 'fortinet']],\n  ['Almacenamiento', ['ssd', 'disco', 'synology', 'cabina']],\n  ['Periféricos', ['monitor', 'teclado', 'mouse', 'webcam', 'auricular']],\n  ['Software', ['licencia', 'antivirus', 'microsoft 365']],\n  ['Impresión', ['impresora', 'toner']],\n  ['Accesorios', ['cable', 'conector', 'mochila', 'funda']]\n];\nlet categoria = 'Otros';\nlet origen = 'pendiente_ia';\nfor (const [cat, palabras] of reglas) {\n  if (palabras.some(p => d.includes(p))) { categoria = cat; origen = 'regla'; break; }\n}\nreturn { json: { ...$json, categoria, origen_categoria: origen } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "820a1fff-39c7-477b-a055-a688f8dc97af",
+      "name": "Clasificar por reglas"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.origen_categoria }}",
+              "rightValue": "pendiente_ia",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1456,
+        0
+      ],
+      "id": "326bc375-8fb7-409a-aeba-142d6b887d86",
+      "name": "¿Necesita IA?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'openai/gpt-oss-20b', temperature: 0, reasoning_effort: 'low', messages: [{ role: 'system', content: 'Clasificá la descripción de una compra de IT en UNA de estas categorías: Notebooks, Periféricos, Redes, Servidores, Almacenamiento, Software, Impresión, Accesorios, Otros. Respondé solo con el nombre exacto de la categoría, sin explicaciones ni puntuación.' }, { role: 'user', content: $json.descripcion }] }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1712,
+        -64
+      ],
+      "id": "853b74e6-e468-459f-a6e4-7112e4d1d412",
+      "name": "Groq clasificar",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "balfz9izMhDYIWpe",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const orig = $('Clasificar por reglas').item.json;\nconst permitidas = ['Notebooks', 'Periféricos', 'Redes', 'Servidores', 'Almacenamiento', 'Software', 'Impresión', 'Accesorios', 'Otros'];\nconst resp = ($json.choices?.[0]?.message?.content || '').trim().replace(/[.]+$/, '');\nconst categoria = permitidas.find(c => c.toLowerCase() === resp.toLowerCase()) || 'Otros';\nreturn { json: { ...orig, categoria, origen_categoria: 'ia' } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        -96
+      ],
+      "id": "3372d245-b558-4583-ad06-15c89481eb98",
+      "name": "Aplicar categoría IA"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const m = Number($json.monto_usd) || 0;\nconst prioridad = m >= 8000 ? 'alta' : m >= 2000 ? 'media' : 'baja';\nconst alerta = m >= 8000 ? 'SI' : 'NO';\nreturn { json: { ...$json, prioridad, alerta } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2128,
+        176
+      ],
+      "id": "e2b8fb94-2900-453c-819d-7f38aa186356",
+      "name": "Prioridad y alerta"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $('Prioridad y alerta').item.json.alerta }}",
+              "rightValue": "SI",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2448,
+        160
+      ],
+      "id": "40855000-c345-4582-9a9a-a61d5393d075",
+      "name": "¿Alerta?"
+    },
+    {
+      "parameters": {
+        "sendTo": "entrelasvistasok@gmail.com",
+        "subject": "={{ 'Alerta: orden de alto monto ' + $('Prioridad y alerta').item.json.id_orden }}",
+        "emailType": "text",
+        "message": "={{ 'Se registró una orden con alerta.\\n\\nID: ' + $('Prioridad y alerta').item.json.id_orden + '\\nProveedor: ' + $('Prioridad y alerta').item.json.proveedor + '\\nDescripción: ' + $('Prioridad y alerta').item.json.descripcion + '\\nCategoría: ' + $('Prioridad y alerta').item.json.categoria + '\\nMonto USD: ' + $('Prioridad y alerta').item.json.monto_usd + '\\nMonto ARS: ' + $('Prioridad y alerta').item.json.monto_ars + '\\nPrioridad: ' + $('Prioridad y alerta').item.json.prioridad }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2688,
+        64
+      ],
+      "id": "27366cbd-2871-4019-8a8b-9ced5a7d1b68",
+      "name": "Enviar alerta por mail",
+      "webhookId": "df130c88-7149-4d4d-9cc2-5631db3fe460",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9wO3d8ohH253ox9U",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Clasificar por reglas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clasificar por reglas": {
+      "main": [
+        [
+          {
+            "node": "¿Necesita IA?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Necesita IA?": {
+      "main": [
+        [
+          {
+            "node": "Groq clasificar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prioridad y alerta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq clasificar": {
+      "main": [
+        [
+          {
+            "node": "Aplicar categoría IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aplicar categoría IA": {
+      "main": [
+        [
+          {
+            "node": "Prioridad y alerta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prioridad y alerta": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Alerta?": {
+      "main": [
+        [
+          {
+            "node": "Enviar alerta por mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "¿Alerta?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6d035cd3-9d48-4684-90a7-16d30ff0b71f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "14ccae64b0819eacaf74c4385475fb6fac8abdda3e41f18c3d7a26f88cf10b2c"
+  },
+  "nodeGroups": [],
+  "id": "7fIIKmU6paorBwTk",
+  "tags": []
+}
