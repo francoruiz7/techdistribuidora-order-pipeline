@@ -81,7 +81,7 @@ curl -X POST "<your n8n test webhook url>" \
   -d '{"proveedor":"CompuMundo SA","descripcion":"Notebook Lenovo x3","monto_usd":2500,"pais_origen":"Argentina"}'
 ```
 
-6. **Dashboard.** Open the `.pbix` in Power BI Desktop. To refresh it, export the Sheet as CSV, replace `data/ordenes.csv` and press *Refresh*.
+6. **Dashboard.** Open the `.pbix` in Power BI Desktop. It reads `data/ordenes.csv` straight from this repository on GitHub, so it works without any setup. To use your own data, open *Transform data > Advanced Editor* and point `Source` to your CSV.
 
 ## Known limitations
 
@@ -89,7 +89,7 @@ curl -X POST "<your n8n test webhook url>" \
 - Order ids are timestamp-based, so two orders in the same second would collide.
 - If the exchange-rate API is down, the run fails instead of using a cached rate.
 - Alert and priority thresholds are fixed values, not configurable.
-- The dashboard reads a CSV snapshot, not a live connection.
+- The dashboard reads the CSV committed in this repo, not a live connection to the Sheet.
 
 ## Stack
 
