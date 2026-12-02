@@ -2,50 +2,6 @@
   "name": "TechDistribuidora - Pipeline",
   "nodes": [
     {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        0,
-        0
-      ],
-      "id": "7147e812-ef95-4dce-aec5-7a3328e7f406",
-      "name": "When clicking ‘Execute workflow’"
-    },
-    {
-      "parameters": {
-        "documentId": {
-          "__rl": true,
-          "value": "1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY",
-          "mode": "list",
-          "cachedResultName": "TechDistribuidora_Ordenes",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY/edit?usp=drivesdk"
-        },
-        "sheetName": {
-          "__rl": true,
-          "value": 776979727,
-          "mode": "list",
-          "cachedResultName": "Ordenes",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1qyEC-O5DL0sXhlyU9Q9bOVrP0ExDriHih5bNOq9nafY/edit#gid=776979727"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.7,
-      "position": [
-        224,
-        0
-      ],
-      "id": "3c738dcf-3be6-442d-9039-992614798ca5",
-      "name": "Get row(s) in sheet",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "2syVsIxELbbVKr8B",
-          "name": "Google Sheets account 3"
-        }
-      }
-    },
-    {
       "parameters": {
         "httpMethod": "POST",
         "path": "nueva-orden",
@@ -480,7 +436,7 @@
     },
     {
       "parameters": {
-        "sendTo": "tu_mail@gmail.com",
+        "sendTo": "entrelasvistasok@gmail.com",
         "subject": "={{ 'Alerta: orden de alto monto ' + $('Prioridad y alerta').item.json.id_orden }}",
         "emailType": "text",
         "message": "={{ 'Se registró una orden con alerta.\\n\\nID: ' + $('Prioridad y alerta').item.json.id_orden + '\\nProveedor: ' + $('Prioridad y alerta').item.json.proveedor + '\\nDescripción: ' + $('Prioridad y alerta').item.json.descripcion + '\\nCategoría: ' + $('Prioridad y alerta').item.json.categoria + '\\nMonto USD: ' + $('Prioridad y alerta').item.json.monto_usd + '\\nMonto ARS: ' + $('Prioridad y alerta').item.json.monto_ars + '\\nPrioridad: ' + $('Prioridad y alerta').item.json.prioridad }}",
@@ -507,17 +463,6 @@
   ],
   "pinData": {},
   "connections": {
-    "When clicking ‘Execute workflow’": {
-      "main": [
-        [
-          {
-            "node": "Get row(s) in sheet",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Webhook": {
       "main": [
         [
@@ -652,7 +597,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "6d035cd3-9d48-4684-90a7-16d30ff0b71f",
+  "versionId": "615226fa-408e-4f03-a7cb-1d89d39b9747",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "14ccae64b0819eacaf74c4385475fb6fac8abdda3e41f18c3d7a26f88cf10b2c"
